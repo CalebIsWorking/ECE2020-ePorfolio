@@ -186,6 +186,9 @@ table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 0.9
 th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
 th { font: 500 0.6875rem var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
 .part { display: flex; flex-direction: column; gap: 14px; }
+table.compact { min-width: 0; }
+table.compact th, table.compact td { padding: 10px 8px; }
+table.compact td { white-space: nowrap; }
 .part h4 .k { font: 500 0.8rem var(--mono); color: var(--accent); margin-right: 10px; letter-spacing: 0.08em; }
 .steps { margin: 0; padding-left: 2rem; display: flex; flex-direction: column; gap: 8px; max-width: 68ch; }
 .steps li::marker { color: var(--accent); font-family: var(--mono); }
@@ -206,7 +209,9 @@ th { font: 500 0.6875rem var(--mono); letter-spacing: 0.12em; text-transform: up
 .slot { border-style: dashed; border-color: var(--muted); }
 .slot .add { font: 500 0.75rem var(--mono); letter-spacing: 0.06em; color: var(--muted); margin-top: auto; }
 
-.ph-pair { display: grid; gap: 18px; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 760px; }
+.ph-pair { display: grid; gap: 18px; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+.photo { display: block; width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--line); }
+.d-dot { fill: var(--accent); }
 .code-grid { display: grid; grid-template-columns: minmax(0, 560px) minmax(0, 1fr); gap: clamp(20px, 3vw, 40px); align-items: start; }
 .code-shot { display: block; width: 100%; max-width: 560px; height: auto; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
 .code-notes { margin: 0; display: flex; flex-direction: column; min-width: 0; }
@@ -272,7 +277,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 
 <header class="bar">
   <div class="wrap">
-    <a class="brand" href="#home">Caleb Chen<span>.</span></a>
+    <a class="brand" href="#home">Caleb Chen</a>
     <nav class="nav" aria-label="Primary">
       <a href="#about">About</a>
       <a href="#resume">Resume</a>
@@ -455,7 +460,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
                 <p class="sub">Discovery Project</p>
                 <ul class="bullets">
                   <li>Programmed an ESP32-C3 to trigger an ultrasonic sensor, time the echo, and print distance in meters over serial at 115200 baud.</li>
-                  <li>Planned next: tape-measure accuracy testing, no-echo handling, and filtering.</li>
+                  <li>Tested against a tape measure at 0.5, 1, 2, and 3 m; average readings ranged from 1 cm low to 14 cm high. Planned next: no-echo handling and filtering.</li>
                 </ul>
                 <p class="note"><a href="#discovery">Project details →</a></p>
               </div>
@@ -571,7 +576,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
           <div class="row"><span class="chip" data-s="done">Implemented</span><span class="mono-label">Discovery Project · ESP32-C3</span></div>
           <h3>Ultrasonic Distance Sensor</h3>
         </div>
-        <p class="status-note"><strong>Project status:</strong> The sensing and serial-output code is written, and the ESP32-C3 reports distance in meters over a serial connection. Accuracy testing, no-echo handling, and filtering are still planned. Every item below is labeled Implemented or Planned.</p>
+        <p class="status-note"><strong>Project status:</strong> The sensing and serial-output code is written, and the ESP32-C3 reports distance in meters over a serial connection. Accuracy testing at four distances is complete. No-echo handling and filtering are still planned. Every item below is labeled Implemented, Completed, or Planned.</p>
 
         <div class="scroll-x">
           <table>
@@ -581,7 +586,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
               <tr><td>Echo timing</td><td>Measures the echo pulse width on GPIO1 with <code>pulseIn</code></td><td><span class="chip" data-s="done">Implemented</span></td></tr>
               <tr><td>Distance in meters</td><td>Converts the pulse width with duration × 0.000343 ÷ 2</td><td><span class="chip" data-s="done">Implemented</span></td></tr>
               <tr><td>Serial output</td><td>Prints one reading per second at 115200 baud</td><td><span class="chip" data-s="done">Implemented</span></td></tr>
-              <tr><td>Accuracy test</td><td>Compares readings with a tape measure at known distances</td><td><span class="chip" data-s="planned">Planned</span></td></tr>
+              <tr><td>Accuracy test</td><td>Compared average readings with a tape measure at 0.5, 1, 2, and 3 m</td><td><span class="chip" data-s="done">Completed</span></td></tr>
               <tr><td>No-echo handling and filtering</td><td>Adds an explicit timeout and averages several readings</td><td><span class="chip" data-s="planned">Planned</span></td></tr>
               <tr><td>Display output</td><td>Shows distance on an LED display (see the planned LED Display Driver)</td><td><span class="chip" data-s="planned">Planned</span></td></tr>
             </tbody>
@@ -669,7 +674,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
               <li>Generate the trigger pulse with a 2 µs low and a 10 µs high. <span class="chip" data-s="done">Implemented</span></li>
               <li>Time the echo with <code>pulseIn</code>. <span class="chip" data-s="done">Implemented</span></li>
               <li>Convert the pulse width to meters and print it once per second. <span class="chip" data-s="done">Implemented</span></li>
-              <li>Compare readings with a tape measure at several known distances. <span class="chip" data-s="planned">Planned</span></li>
+              <li>Compare average readings with a tape measure at 0.5, 1, 2, and 3 meters. <span class="chip" data-s="done">Completed</span></li>
               <li>Add no-echo handling and filtering. <span class="chip" data-s="planned">Planned</span></li>
             </ol>
           </div>
@@ -690,7 +695,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
             </dl>
           </div>
           <div class="prose">
-            <p>When a reading looks wrong, I start with the simplest causes: wiring and power first, then pin assignments, then serial settings, and finally the timing in the code. Changing one thing at a time makes the cause clear. Printing the raw echo duration before converting it separates a sensor problem from a math problem. When I compare readings with a tape measure, I will record each pair of values, because a pattern in the error, such as a constant offset or an error that grows with distance, points to a specific cause.</p>
+            <p>When a reading looks wrong, I start with the simplest causes: wiring and power first, then pin assignments, then serial settings, and finally the timing in the code. Changing one thing at a time makes the cause clear. Printing the raw echo duration before converting it separates a sensor problem from a math problem. In the accuracy test I recorded the average reading at each distance, because a pattern in the error, such as a constant offset or an error that grows with distance, points to a specific cause.</p>
           </div>
         </div>
 
@@ -700,28 +705,78 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
           <p>Hardware and software depend on each other here. The code can only be as accurate as the signal it measures, and a loose wire or a wrong supply voltage looks exactly like a software bug. Understanding the physical layer lets me tell the two apart, which is the habit I rely on in hardware testing.</p>
         </div>
 
-        <div class="part prose">
-          <h4><span class="k">E</span>Results and future improvements</h4>
-          <p>The board now triggers the sensor and prints distance in meters over serial, once per second. I am not reporting a measured error or a maximum range yet. Those figures will be added after the planned comparison with a tape measure.</p>
-          <p>The current code has limits that I understand and plan to address. By default, <code>pulseIn</code> waits up to one second and returns 0 when no echo arrives, so an out-of-range reading prints as 0. Printing a float shows two decimal places, which gives a resolution of 1 centimeter. The speed of sound is fixed at 343 meters per second, which assumes air near 20 °C. Each reading also stands alone, so one noisy echo appears directly in the output.</p>
-          <p>Planned improvements:</p>
-          <ul class="bullets">
-            <li>Handle the no-echo case with an explicit timeout and a clear message.</li>
-            <li>Average or take the median of several readings.</li>
-            <li>Compensate for air temperature.</li>
-            <li>Compare readings with a tape measure and log the errors.</li>
-            <li>Send readings wirelessly, since the ESP32-C3 supports Wi-Fi and Bluetooth LE.</li>
-            <li>Show the distance on an LED display, which connects this project to the LED display driver on my planned list.</li>
-          </ul>
-          <p>This project is a small version of the work I want to keep doing: connect a physical quantity to a number, check that number against reality, and make the result dependable. It lets me build a measurement chain myself, from the pin to the printed value, and it gives me the sensor and serial foundation for the LED display driver I plan to build next.</p>
+        <div class="part">
+          <div class="prose">
+            <h4><span class="k">E</span>Results and future improvements</h4>
+            <p>The board triggers the sensor and prints distance in meters over serial, once per second. To test accuracy, I compared the sensor's average reading with a tape-measured distance at four distances. I have not yet measured the sensor's maximum range.</p>
+          </div>
+          <div class="scroll-x">
+            <table class="compact">
+              <thead><tr><th>Actual distance</th><th>Average reading</th><th>Error</th><th>Error (%)</th></tr></thead>
+              <tbody>
+                <tr><td>0.5 m</td><td>0.49 m</td><td>−0.01 m</td><td>−2.0%</td></tr>
+                <tr><td>1 m</td><td>1.02 m</td><td>+0.02 m</td><td>+2.0%</td></tr>
+                <tr><td>2 m</td><td>2.07 m</td><td>+0.07 m</td><td>+3.5%</td></tr>
+                <tr><td>3 m</td><td>3.14 m</td><td>+0.14 m</td><td>+4.7%</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <figure class="fig">
+            <div class="scroll-x">
+              <svg viewBox="0 0 640 300" role="img" aria-label="Chart of measurement error against actual distance. The average reading was 1 centimeter low at 0.5 meters, 2 centimeters high at 1 meter, 7 centimeters high at 2 meters, and 14 centimeters high at 3 meters.">
+                <text class="tm" x="0" y="14">ERROR OF AVERAGE READING (CM)</text>
+                <g class="d-grid">
+                  <path d="M70 162 H600 M70 118 H600 M70 74 H600 M70 30 H600"/>
+                </g>
+                <path class="d-axis" d="M70 30 V250 H600"/>
+                <path class="d-axis" d="M70 206 H600" style="stroke-dasharray:4 4"/>
+                <g class="t2" text-anchor="end">
+                  <text x="62" y="210">0</text><text x="62" y="166">4</text><text x="62" y="122">8</text><text x="62" y="78">12</text><text x="62" y="34">16</text>
+                </g>
+                <g class="t2" text-anchor="middle">
+                  <text x="146" y="268">0.5</text><text x="221" y="268">1</text><text x="373" y="268">2</text><text x="524" y="268">3</text>
+                </g>
+                <text class="t2" x="335" y="292" text-anchor="middle">Actual distance (m)</text>
+                <path class="d-wave" d="M146 217 L221 184 L373 129 L524 52"/>
+                <circle class="d-dot" cx="146" cy="217" r="5"/>
+                <circle class="d-dot" cx="221" cy="184" r="5"/>
+                <circle class="d-dot" cx="373" cy="129" r="5"/>
+                <circle class="d-dot" cx="524" cy="52" r="5"/>
+                <g class="t1" text-anchor="middle">
+                  <text x="146" y="238">−1 cm</text><text x="221" y="172">+2 cm</text><text x="373" y="117">+7 cm</text><text x="524" y="40">+14 cm</text>
+                </g>
+              </svg>
+            </div>
+            <figcaption>Error of the average reading at each test distance. Zero is the dashed line.</figcaption>
+          </figure>
+          <div class="prose">
+            <p>The sensor read slightly low at 0.5 m and high at the other three distances. The error grows with distance, from +0.02 m at 1 m to +0.14 m at 3 m, which is about 2% to 5%. I have not yet isolated the cause. Possible contributors include the speed-of-sound value, how the target and tape measure were aligned, and the target's angle and surface. A calibration factor from this data could reduce the error, and repeating the test with more readings per distance would show how much of it is random.</p>
+            <p>The serial capture in the photos below also shows one reading of 12.15 m among values near 0.5 m. A single bad echo like that is one reason a median filter is on my planned list.</p>
+            <p>The current code has limits that I understand and plan to address. By default, <code>pulseIn</code> waits up to one second and returns 0 when no echo arrives, so an out-of-range reading prints as 0. Printing a float shows two decimal places, which gives a resolution of 1 centimeter. The speed of sound is fixed at 343 meters per second, which assumes air near 20 °C. Each reading also stands alone, so one noisy echo appears directly in the output.</p>
+            <p>Planned improvements:</p>
+            <ul class="bullets">
+              <li>Handle the no-echo case with an explicit timeout and a clear message.</li>
+              <li>Take the median of several readings to reject bad echoes.</li>
+              <li>Compensate for air temperature.</li>
+              <li>Calibrate with the accuracy test results, then repeat the test with more readings per distance.</li>
+              <li>Send readings wirelessly, since the ESP32-C3 supports Wi-Fi and Bluetooth LE.</li>
+              <li>Show the distance on an LED display, which connects this project to the LED display driver on my planned list.</li>
+            </ul>
+            <p>This project is a small version of the work I want to keep doing: connect a physical quantity to a number, check that number against reality, and make the result dependable. It let me build a measurement chain myself, from the pin to the printed value, and it gives me the sensor and serial foundation for the LED display driver I plan to build next.</p>
+          </div>
         </div>
 
         <div class="part">
           <h4>Project photos</h4>
-          <!-- Replace each placeholder with <figure class="fig"><img src="images/NAME.jpg" alt="..."><figcaption>...</figcaption></figure>. At least one photo should be an original taken by Caleb. -->
           <div class="ph-pair">
-            <figure class="ph"><div class="ph-box"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8h3l1.5-2h9L18 8h3v11H3z"/><circle cx="12" cy="13" r="3.5"/></svg><span class="tag">Photo placeholder</span><span class="ttl">Hardware setup</span><span class="hint">Original photo of the ESP32-C3, sensor, and wiring.</span></div><figcaption>ESP32-C3 and ultrasonic sensor setup</figcaption></figure>
-            <figure class="ph"><div class="ph-box"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8h3l1.5-2h9L18 8h3v11H3z"/><circle cx="12" cy="13" r="3.5"/></svg><span class="tag">Screenshot placeholder</span><span class="ttl">Serial monitor output</span><span class="hint">Distance readings in meters from a real test.</span></div><figcaption>Serial monitor readings</figcaption></figure>
+            <figure class="fig">
+              <img class="photo" src="images/sonar-hardware.jpg" width="900" height="1089" alt="ESP32-C3 board and ultrasonic sensor module mounted on a blue prototyping board, powered through a white USB-C cable, with a red LED lit on the board.">
+              <figcaption>The ESP32-C3 and ultrasonic sensor on a prototyping board, powered over USB-C.</figcaption>
+            </figure>
+            <figure class="fig">
+              <img class="photo" src="images/sonar-serial.jpg" width="1100" height="1017" alt="Photo of a computer screen showing the Arduino serial monitor at 115200 baud with timestamps. Distance readings in meters are mostly between 0.38 and 0.59, with one reading of 12.15.">
+              <figcaption>Serial monitor at 115200 baud with timestamps. Each line is one distance reading in meters.</figcaption>
+            </figure>
           </div>
         </div>
       </article>
